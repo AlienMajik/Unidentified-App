@@ -104,7 +104,9 @@ Expected: the notification stays both times; on screen the page loads again, and
 
 ## The installed iPhone app (20 minutes, and a walk)
 
-This needs a build from Xcode or TestFlight. The app has been checked against Apple's documentation, never on an iPhone.
+This needs a build from Xcode or TestFlight. On one iPhone the app has opened, imported a
+sysdiagnose and downloaded a tower list from OpenCelliD (P13). The other steps have not been gone through on an iPhone yet; there the
+app has only been checked against Apple's documentation.
 
 | # | Do this | You should see | If not, send |
 |---|---|---|---|

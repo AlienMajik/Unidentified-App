@@ -44,8 +44,8 @@ New:
 
 Fixed:
 - The download of tower lists from OpenCelliD failed with "Load failed" although the network was fine. The apps now fetch the
-  list themselves, and lists with millions of towers load in seconds. The download has worked on an Android tablet; on an
-  iPhone it has not been tried yet.
+  list themselves, and lists with millions of towers load in seconds. The download has worked on an iPhone and
+  on an Android tablet.
 - Android tablets that use a SIM only for data were refused.
 - Fewer false alarms: a 4G cell shown as 5G during a change of cell, "not measured" taken for "no neighbours", one
   rejection counted several times, real cells of a country that is not in your tower list, and the second cell of a familiar
