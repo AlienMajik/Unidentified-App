@@ -1,0 +1,40 @@
+Members of Apple's Foundation the app uses that differ between systems or iOS versions. The type check takes them from
+the open-source Foundation of the Linux toolchain; check.py compares the lines below with Apple's documentation, so that
+at least the signature written down here and the iOS version are right.
+
+//@ foundation/filehandle/init(forwritingto:)
+convenience init(forWritingTo url: URL) throws
+//@ foundation/filehandle/seektoend()
+@discardableResult func seekToEnd() throws -> UInt64
+//@ foundation/filehandle/write(contentsof:)
+func write<T>(contentsOf data: T) throws where T : DataProtocol
+//@ foundation/filehandle/truncate(atoffset:)
+func truncate(atOffset offset: UInt64) throws
+//@ foundation/filehandle/close()
+func close() throws
+//@ foundation/data/write(to:options:)
+func write(to url: URL, options: Data.WritingOptions = []) throws
+//@ foundation/nsdata/writingoptions/completefileprotectionuntilfirstuserauthentication
+static var completeFileProtectionUntilFirstUserAuthentication: NSData.WritingOptions { get }
+//@ foundation/urlresourcevalues/isexcludedfrombackup
+var isExcludedFromBackup: Bool? { get set }
+//@ foundation/urlresourcevalues/isregularfile
+var isRegularFile: Bool? { get }
+//@ foundation/urlresourcevalues/filesize
+var fileSize: Int? { get }
+//@ foundation/url/setresourcevalues(_:)
+mutating func setResourceValues(_ values: URLResourceValues) throws
+//@ foundation/url/resourcevalues(forkeys:)
+func resourceValues(forKeys keys: Set<URLResourceKey>) throws -> URLResourceValues
+//@ foundation/url/resolvingsymlinksinpath()
+func resolvingSymlinksInPath() -> URL
+//@ foundation/filemanager/moveitem(at:to:)
+func moveItem(at srcURL: URL, to dstURL: URL) throws
+//@ foundation/filemanager/copyitem(at:to:)
+func copyItem(at srcURL: URL, to dstURL: URL) throws
+//@ foundation/filemanager/contentsofdirectory(at:includingpropertiesforkeys:options:)
+func contentsOfDirectory(at url: URL, includingPropertiesForKeys keys: [URLResourceKey]?, options mask: FileManager.DirectoryEnumerationOptions = []) throws -> [URL]
+//@ foundation/notificationcenter/addobserver(forname:object:queue:using:)
+func addObserver(forName name: NSNotification.Name?, object obj: Any?, queue: OperationQueue?, using block: @escaping @Sendable (Notification) -> Void) -> any NSObjectProtocol
+//@ foundation/jsonserialization/isvalidjsonobject(_:)
+class func isValidJSONObject(_ obj: Any) -> Bool

@@ -1,0 +1,210 @@
+# Unidentified — Codemagic CI for Capacitor 8 (iOS → TestFlight, Android → signed APK)
+# Capacitor 8 uses Swift Package Manager: no CocoaPods, no .xcworkspace — build the .xcodeproj.
+#
+# ios-testflight                     every push to main: signed and uploaded
+# android-apk                        started by hand: a signed APK to download, for GitHub Releases. Publishes nothing
+#                                    (docs/android-release.md)
+# ios-check, android-check           started by hand for any branch: only compiled. They hold no variable group, no signing
+#                                    and no publishing, and must stay that way. A push to another branch starts nothing.
+#
+# Connect only a private repository with Codemagic, never a public one: for a pull request Codemagic reads the codemagic.yaml of
+# the branch the request comes from. A stranger's copy of this file could name the variable groups, the keystore and the App
+# Store Connect key, and Codemagic documents neither an approval nor that a fork gets no secrets. Never add a pull_request event
+# to this file.
+
+workflows:
+  ios-testflight:
+    name: Unidentified iOS → TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: unidentified-asc      # name of the App Store Connect API key in Codemagic → Teams → Integrations
+    environment:
+      groups:
+        - apple_signing                        # contains CERTIFICATE_PRIVATE_KEY (RSA key used to create the distribution cert)
+      vars:
+        BUNDLE_ID: com.alienmajik.unidentified
+        APP_STORE_APPLE_ID: YOUR_APP_ID          # App Store Connect → App → App Information → Apple ID (numeric)
+        XCODE_PROJECT: "ios/App/App.xcodeproj"
+        XCODE_SCHEME: "App"
+      node: 22                                 # Capacitor 8 CLI requires Node >= 22
+      xcode: latest                            # Apple requires Xcode 26+ for uploads since 2026-04-28
+    triggering:
+      events: [push]                           # no `tag`: tag builds ignore branch_patterns and would upload the commit again
+      branch_patterns:
+        - pattern: main
+          include: true
+      cancel_previous_builds: true
+    scripts:
+      - name: Check the Xcode project, the privacy manifest, Info.plist, no access outside the app, and the names shared with the page
+        script: python3 -I scripts/ios-stubs/check.py project && python3 -I scripts/check-bridge.py ios
+      - name: Install npm dependencies
+        script: npm ci --ignore-scripts        # no package needs an install script, and none may run next to the signing keys
+      - name: Copy web app into native project
+        script: npx cap sync ios
+      - name: The iPhone app gets the page without the location lookup
+        # package.json, "capacitor:copy:after", takes it out during the sync. When that fails the sync still reports success
+        script: node scripts/store-www.js --check ios/App/App/public
+      - name: Fetch the Swift packages at the revisions in Package.resolved
+        script: |
+          # Without this flag Xcode takes whatever the version tag points to today and rewrites the file. Later steps use
+          # what this one fetched.
+          xcodebuild -resolvePackageDependencies -onlyUsePackageVersionsFromResolvedFile \
+            -project ios/App/App.xcodeproj -scheme App
+      - name: Fetch or create signing files
+        script: |
+          # Uses the unidentified-asc API key; --create makes the distribution certificate and
+          # App Store profile for BUNDLE_ID in the Apple account if they do not exist yet.
+          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
+      - name: Set up keychain
+        script: keychain initialize
+      - name: Add certificates to keychain
+        script: keychain add-certificates
+      - name: Apply profiles to the Xcode project
+        script: xcode-project use-profiles
+      - name: Increment build number
+        script: |
+          cd $CM_BUILD_DIR/ios/App
+          # A failed lookup must stop the build: counting from 0 again gives a number App Store Connect refuses, but only
+          # after the whole build has been paid for. (Before the very first upload, put LATEST=0 here.)
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID") || LATEST=
+          case "$LATEST" in ''|*[!0-9]*) echo "No latest build number from App Store Connect, see the message above"; exit 1;; esac
+          agvtool new-version -all $((LATEST + 1))
+      - name: Build .ipa
+        script: |
+          xcode-project build-ipa \
+            --project "$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME"
+      - name: The finished app holds the page without the location lookup, and nothing else
+        script: |
+          # What is uploaded, not what was copied: every file of every .ipa, first with our script and then without it.
+          # If anything here fails the .ipa is deleted: Codemagic does not say that publishing is left out after a failed step.
+          set -e
+          ok=; trap '[ -n "$ok" ] || rm -f build/ios/ipa/*.ipa' EXIT
+          rm -rf /tmp/unidentified-ipa
+          ls build/ios/ipa/*.ipa
+          for f in build/ios/ipa/*.ipa; do
+            to="/tmp/unidentified-ipa/$(basename "$f" .ipa)"; mkdir -p "$to"
+            unzip -q "$f" -d "$to"
+            node scripts/store-www.js --check "$to"
+          done
+          if grep -rlaF -e gs-loc -e clls/wloc /tmp/unidentified-ipa; then echo "The files above name the address of the lookup"; exit 1; fi
+          ok=1
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM
+    publishing:
+      app_store_connect:
+        auth: integration
+        # Sends every build to Apple's beta review, which only external testers need. Internal testers get a build without
+        # it, so this can be false until beta_groups below is used.
+        submit_to_testflight: true
+        # External testing: fill in App Store Connect → TestFlight → Test Information (feedback email,
+        # beta review contact), create an external group named "Public beta", then uncomment:
+        # beta_groups:
+        #   - Public beta
+        submit_to_app_store: false
+
+  ios-check:
+    name: Unidentified iOS, compile only
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      node: 22                                 # Capacitor 8 CLI requires Node >= 22
+      xcode: latest
+    scripts:
+      - name: Check the Xcode project, the privacy manifest, Info.plist and the names shared by the page and the plugins
+        script: python3 -I scripts/ios-stubs/check.py project && python3 -I scripts/check-bridge.py
+      - name: Install npm dependencies
+        script: npm ci --ignore-scripts
+      - name: Copy web app into native project
+        script: npx cap sync ios
+      - name: The iPhone app gets the page without the location lookup
+        # package.json, "capacitor:copy:after", takes it out during the sync. When that fails the sync still reports success
+        script: node scripts/store-www.js --check ios/App/App/public
+      - name: Fetch the Swift packages at the revisions in Package.resolved
+        script: |
+          # Without this flag Xcode takes whatever the version tag points to today and rewrites the file. Later steps use
+          # what this one fetched.
+          xcodebuild -resolvePackageDependencies -onlyUsePackageVersionsFromResolvedFile \
+            -project ios/App/App.xcodeproj -scheme App -derivedDataPath build
+      - name: Compile for the simulator
+        script: |
+          xcodebuild build -quiet \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+      - name: The privacy manifest is in the app
+        script: plutil -lint build/Build/Products/Debug-iphonesimulator/App.app/PrivacyInfo.xcprivacy
+      - name: The location lookup is not in the app
+        script: node scripts/store-www.js --check build/Build/Products/Debug-iphonesimulator/App.app
+
+  android-check:
+    name: Unidentified Android, compile and lint only
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      node: 22                                 # Capacitor 8 CLI requires Node >= 22
+      java: 21                                 # Capacitor 8 compiles with JVM 21 (see app/capacitor.build.gradle)
+    scripts:
+      - name: Install npm dependencies
+        script: npm ci --ignore-scripts
+      - name: Copy web app into native project
+        script: npx cap sync android
+      - name: Set up local.properties
+        script: echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/android/local.properties"
+      - name: Compile and lint
+        script: |
+          cd android
+          ./gradlew :app:assembleDebug :app:lintDebug
+    artifacts:
+      - android/app/build/reports/lint-results-*.html
+
+  android-apk:
+    name: Unidentified Android, signed APK for GitHub Releases
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      android_signing:
+        - unidentified_keystore                # name of the key in Codemagic → Code signing identities → Android keystores
+      node: 22                                 # Capacitor 8 CLI requires Node >= 22
+      java: 21                                 # Capacitor 8 compiles with JVM 21 (see app/capacitor.build.gradle)
+    scripts:
+      - name: The signing key is there
+        script: |
+          # without it Gradle builds an unsigned APK, which no phone installs, and reports success
+          [ -f "$CM_KEYSTORE_PATH" ] || { echo "No signing key: add it in Codemagic under the name unidentified_keystore, see docs/android-release.md"; exit 1; }
+      - name: Install npm dependencies
+        script: npm ci --ignore-scripts        # no package needs an install script, and none may run next to the signing key
+      - name: Copy web app into native project
+        script: npx cap sync android
+      - name: Set up local.properties
+        script: echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/android/local.properties"
+      - name: Build the signed APK and check it
+        script: |
+          # The version is the one in package.json; 1.2.3 is version code 10203. Android takes an update only with a higher code.
+          set -e
+          V=$(node -p 'require("./package.json").version')
+          echo "$V" | grep -Eqx '[0-9]{1,3}[.][0-9]{1,2}[.][0-9]{1,2}' || { echo "The version in package.json has to look like 1.2.3, it is $V"; exit 1; }
+          CODE=$(echo "$V" | awk -F. '{ print $1 * 10000 + $2 * 100 + $3 }')
+          (cd android && ./gradlew :app:assembleRelease -PversionCode="$CODE" -PversionName="$V")
+          APK=android/app/build/outputs/apk/release/app-release.apk      # an unsigned one has another name
+          [ -f "$APK" ] || { echo "Gradle made no signed APK"; exit 1; }
+          TOOLS=$(ls -d "$ANDROID_SDK_ROOT"/build-tools/*/ | sort -V | tail -1)
+          CERT=$("${TOOLS}apksigner" verify --print-certs "$APK") || { echo "The signature is not valid"; exit 1; }
+          echo "$CERT"
+          case "$CERT" in *"CN=Android Debug"*) echo "Signed with a debug key"; exit 1;; esac
+          INFO=$("${TOOLS}aapt2" dump badging "$APK")
+          case "$INFO" in "package: name='com.alienmajik.unidentified' versionCode='$CODE' versionName='$V'"*) ;; *) echo "Not the expected app or version:"; echo "$INFO" | head -1; exit 1;; esac
+          case "$INFO" in *application-debuggable*) echo "This is a debug build"; exit 1;; esac
+          mkdir -p build/apk
+          cp "$APK" "build/apk/unidentified-$V.apk"
+          cd build/apk
+          shasum -a 256 "unidentified-$V.apk" | tee "unidentified-$V.apk.sha256"
+    artifacts:
+      - build/apk/*

@@ -1,0 +1,15 @@
+{
+  "name": "Unidentified — Unidentified Base Station Detector",
+  "short_name": "Unidentified",
+  "description": "Detects rogue base stations / IMSI catchers from cellular logs. Everything stays on your device.",
+  "lang": "en",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "icons": [
+    {"src": "icon-512.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "1024x1024", "type": "image/png", "purpose": "maskable"}
+  ]
+}

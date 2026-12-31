@@ -1,0 +1,1238 @@
+{
+ "collected": {
+  "purposes": [
+   "NSPrivacyCollectedDataTypePurposeAnalytics",
+   "NSPrivacyCollectedDataTypePurposeAppFunctionality",
+   "NSPrivacyCollectedDataTypePurposeDeveloperAdvertising",
+   "NSPrivacyCollectedDataTypePurposeOther",
+   "NSPrivacyCollectedDataTypePurposeProductPersonalization",
+   "NSPrivacyCollectedDataTypePurposeThirdPartyAdvertising"
+  ],
+  "types": [
+   "NSPrivacyCollectedDataTypeAdvertisingData",
+   "NSPrivacyCollectedDataTypeAudioData",
+   "NSPrivacyCollectedDataTypeBrowsingHistory",
+   "NSPrivacyCollectedDataTypeCoarseLocation",
+   "NSPrivacyCollectedDataTypeContacts",
+   "NSPrivacyCollectedDataTypeCrashData",
+   "NSPrivacyCollectedDataTypeCreditInfo",
+   "NSPrivacyCollectedDataTypeCustomerSupport",
+   "NSPrivacyCollectedDataTypeDeviceID",
+   "NSPrivacyCollectedDataTypeEmailAddress",
+   "NSPrivacyCollectedDataTypeEmailsOrTextMessages",
+   "NSPrivacyCollectedDataTypeEnvironmentScanning",
+   "NSPrivacyCollectedDataTypeFitness",
+   "NSPrivacyCollectedDataTypeGameplayContent",
+   "NSPrivacyCollectedDataTypeHands",
+   "NSPrivacyCollectedDataTypeHead",
+   "NSPrivacyCollectedDataTypeHealth",
+   "NSPrivacyCollectedDataTypeName",
+   "NSPrivacyCollectedDataTypeOtherDataTypes",
+   "NSPrivacyCollectedDataTypeOtherDiagnosticData",
+   "NSPrivacyCollectedDataTypeOtherFinancialInfo",
+   "NSPrivacyCollectedDataTypeOtherUsageData",
+   "NSPrivacyCollectedDataTypeOtherUserContactInfo",
+   "NSPrivacyCollectedDataTypeOtherUserContent",
+   "NSPrivacyCollectedDataTypePaymentInfo",
+   "NSPrivacyCollectedDataTypePerformanceData",
+   "NSPrivacyCollectedDataTypePhoneNumber",
+   "NSPrivacyCollectedDataTypePhotosorVideos",
+   "NSPrivacyCollectedDataTypePhysicalAddress",
+   "NSPrivacyCollectedDataTypePreciseLocation",
+   "NSPrivacyCollectedDataTypeProductInteraction",
+   "NSPrivacyCollectedDataTypePurchaseHistory",
+   "NSPrivacyCollectedDataTypeSearchHistory",
+   "NSPrivacyCollectedDataTypeSensitiveInfo",
+   "NSPrivacyCollectedDataTypeUserID"
+  ]
+ },
+ "pages": {
+  "audiotoolbox/audioservicesplaysystemsound(_:)": {
+   "ios": "2.0",
+   "swift": [
+    "func AudioServicesPlaySystemSound(_ inSystemSoundID: SystemSoundID)"
+   ]
+  },
+  "audiotoolbox/ksystemsoundid_vibrate": {
+   "ios": null,
+   "swift": [
+    "var kSystemSoundID_Vibrate: SystemSoundID { get }"
+   ]
+  },
+  "audiotoolbox/systemsoundid": {
+   "ios": null,
+   "swift": [
+    "typealias SystemSoundID = UInt32"
+   ]
+  },
+  "corelocation/clauthorizationstatus": {
+   "ios": "2.0",
+   "swift": [
+    "enum CLAuthorizationStatus"
+   ]
+  },
+  "corelocation/clauthorizationstatus/authorizedalways": {
+   "ios": "8.0",
+   "swift": [
+    "case authorizedAlways"
+   ]
+  },
+  "corelocation/clauthorizationstatus/authorizedwheninuse": {
+   "ios": "8.0",
+   "swift": [
+    "case authorizedWhenInUse"
+   ]
+  },
+  "corelocation/clauthorizationstatus/denied": {
+   "ios": "2.0",
+   "swift": [
+    "case denied"
+   ]
+  },
+  "corelocation/clauthorizationstatus/notdetermined": {
+   "ios": "2.0",
+   "swift": [
+    "case notDetermined"
+   ]
+  },
+  "corelocation/clauthorizationstatus/restricted": {
+   "ios": "2.0",
+   "swift": [
+    "case restricted"
+   ]
+  },
+  "corelocation/cllocation": {
+   "inherits": [
+    "NSObject"
+   ],
+   "ios": "2.0",
+   "swift": [
+    "class CLLocation"
+   ]
+  },
+  "corelocation/cllocation/coordinate": {
+   "ios": "2.0",
+   "swift": [
+    "var coordinate: CLLocationCoordinate2D { get }"
+   ]
+  },
+  "corelocation/cllocation/horizontalaccuracy": {
+   "ios": "2.0",
+   "swift": [
+    "var horizontalAccuracy: CLLocationAccuracy { get }"
+   ]
+  },
+  "corelocation/cllocation/timestamp": {
+   "ios": "2.0",
+   "swift": [
+    "var timestamp: Date { get }"
+   ]
+  },
+  "corelocation/cllocationaccuracy": {
+   "ios": "2.0",
+   "swift": [
+    "typealias CLLocationAccuracy = Double"
+   ]
+  },
+  "corelocation/cllocationcoordinate2d": {
+   "ios": "2.0",
+   "swift": [
+    "struct CLLocationCoordinate2D"
+   ]
+  },
+  "corelocation/cllocationcoordinate2d/latitude": {
+   "ios": "2.0",
+   "swift": [
+    "var latitude: CLLocationDegrees"
+   ]
+  },
+  "corelocation/cllocationcoordinate2d/longitude": {
+   "ios": "2.0",
+   "swift": [
+    "var longitude: CLLocationDegrees"
+   ]
+  },
+  "corelocation/cllocationdegrees": {
+   "ios": "2.0",
+   "swift": [
+    "typealias CLLocationDegrees = Double"
+   ]
+  },
+  "corelocation/cllocationmanager": {
+   "inherits": [
+    "NSObject"
+   ],
+   "ios": "2.0",
+   "swift": [
+    "class CLLocationManager"
+   ]
+  },
+  "corelocation/cllocationmanager/allowsbackgroundlocationupdates": {
+   "ios": "9.0",
+   "swift": [
+    "var allowsBackgroundLocationUpdates: Bool { get set }"
+   ]
+  },
+  "corelocation/cllocationmanager/authorizationstatus-swift.property": {
+   "ios": "14.0",
+   "swift": [
+    "var authorizationStatus: CLAuthorizationStatus { get }"
+   ]
+  },
+  "corelocation/cllocationmanager/delegate": {
+   "ios": "2.0",
+   "swift": [
+    "weak var delegate: (any CLLocationManagerDelegate)? { get set }"
+   ]
+  },
+  "corelocation/cllocationmanager/pauseslocationupdatesautomatically": {
+   "ios": "6.0",
+   "swift": [
+    "var pausesLocationUpdatesAutomatically: Bool { get set }"
+   ]
+  },
+  "corelocation/cllocationmanager/requestalwaysauthorization()": {
+   "ios": "8.0",
+   "swift": [
+    "func requestAlwaysAuthorization()"
+   ]
+  },
+  "corelocation/cllocationmanager/requestwheninuseauthorization()": {
+   "ios": "8.0",
+   "swift": [
+    "func requestWhenInUseAuthorization()"
+   ]
+  },
+  "corelocation/cllocationmanager/startmonitoringsignificantlocationchanges()": {
+   "ios": "4.0",
+   "swift": [
+    "func startMonitoringSignificantLocationChanges()"
+   ]
+  },
+  "corelocation/cllocationmanager/stopmonitoringsignificantlocationchanges()": {
+   "ios": "4.0",
+   "swift": [
+    "func stopMonitoringSignificantLocationChanges()"
+   ]
+  },
+  "corelocation/cllocationmanagerdelegate": {
+   "inherits": [
+    "NSObjectProtocol"
+   ],
+   "ios": "2.0",
+   "swift": [
+    "protocol CLLocationManagerDelegate : NSObjectProtocol"
+   ]
+  },
+  "corelocation/cllocationmanagerdelegate/locationmanager(_:didfailwitherror:)": {
+   "ios": "2.0",
+   "swift": [
+    "optional func locationManager(_ manager: CLLocationManager, didFailWithError error: any Error)"
+   ]
+  },
+  "corelocation/cllocationmanagerdelegate/locationmanager(_:didupdatelocations:)": {
+   "ios": "6.0",
+   "swift": [
+    "optional func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation])"
+   ]
+  },
+  "corelocation/cllocationmanagerdelegate/locationmanagerdidchangeauthorization(_:)": {
+   "ios": "14.0",
+   "swift": [
+    "optional func locationManagerDidChangeAuthorization(_ manager: CLLocationManager)"
+   ]
+  },
+  "coretelephony/cttelephonynetworkinfo": {
+   "inherits": [
+    "NSObject"
+   ],
+   "ios": "4.0",
+   "swift": [
+    "class CTTelephonyNetworkInfo"
+   ]
+  },
+  "coretelephony/cttelephonynetworkinfo/dataserviceidentifier": {
+   "ios": "13.0",
+   "swift": [
+    "var dataServiceIdentifier: String? { get }"
+   ]
+  },
+  "coretelephony/cttelephonynetworkinfo/servicecurrentradioaccesstechnology": {
+   "ios": "12.0",
+   "swift": [
+    "var serviceCurrentRadioAccessTechnology: [String : String]? { get }"
+   ]
+  },
+  "foundation/data/write(to:options:)": {
+   "ios": "8.0",
+   "swift": [
+    "func write(to url: URL, options: Data.WritingOptions = []) throws"
+   ]
+  },
+  "foundation/filehandle/close()": {
+   "ios": "13.0",
+   "swift": [
+    "func close() throws"
+   ]
+  },
+  "foundation/filehandle/init(forwritingto:)": {
+   "ios": "4.0",
+   "swift": [
+    "convenience init(forWritingTo url: URL) throws"
+   ]
+  },
+  "foundation/filehandle/seektoend()": {
+   "ios": "13.4",
+   "swift": [
+    "@discardableResult func seekToEnd() throws -> UInt64"
+   ]
+  },
+  "foundation/filehandle/truncate(atoffset:)": {
+   "ios": "13.0",
+   "swift": [
+    "func truncate(atOffset offset: UInt64) throws"
+   ]
+  },
+  "foundation/filehandle/write(contentsof:)": {
+   "ios": "13.4",
+   "swift": [
+    "func write<T>(contentsOf data: T) throws where T : DataProtocol"
+   ]
+  },
+  "foundation/filemanager/contentsofdirectory(at:includingpropertiesforkeys:options:)": {
+   "ios": "4.0",
+   "swift": [
+    "func contentsOfDirectory(at url: URL, includingPropertiesForKeys keys: [URLResourceKey]?, options mask: FileManager.DirectoryEnumerationOptions = []) throws -> [URL]"
+   ]
+  },
+  "foundation/filemanager/copyitem(at:to:)": {
+   "ios": "4.0",
+   "swift": [
+    "func copyItem(at srcURL: URL, to dstURL: URL) throws"
+   ]
+  },
+  "foundation/filemanager/moveitem(at:to:)": {
+   "ios": "4.0",
+   "swift": [
+    "func moveItem(at srcURL: URL, to dstURL: URL) throws"
+   ]
+  },
+  "foundation/httpurlresponse": {
+   "inherits": [
+    "URLResponse"
+   ],
+   "ios": "2.0",
+   "swift": [
+    "class HTTPURLResponse"
+   ]
+  },
+  "foundation/httpurlresponse/statuscode": {
+   "ios": "2.0",
+   "swift": [
+    "var statusCode: Int { get }"
+   ]
+  },
+  "foundation/jsonserialization/isvalidjsonobject(_:)": {
+   "ios": "5.0",
+   "swift": [
+    "class func isValidJSONObject(_ obj: Any) -> Bool"
+   ]
+  },
+  "foundation/notificationcenter/addobserver(forname:object:queue:using:)": {
+   "ios": "4.0",
+   "swift": [
+    "func addObserver(forName name: NSNotification.Name?, object obj: Any?, queue: OperationQueue?, using block: @escaping @Sendable (Notification) -> Void) -> any NSObjectProtocol"
+   ]
+  },
+  "foundation/nsdata/writingoptions/completefileprotectionuntilfirstuserauthentication": {
+   "ios": "5.0",
+   "swift": [
+    "static var completeFileProtectionUntilFirstUserAuthentication: NSData.WritingOptions { get }"
+   ]
+  },
+  "foundation/nserrorpointer": {
+   "ios": "2.0",
+   "swift": [
+    "typealias NSErrorPointer = AutoreleasingUnsafeMutablePointer<NSError?>?"
+   ]
+  },
+  "foundation/nsfilecoordinator": {
+   "inherits": [
+    "NSObject"
+   ],
+   "ios": "5.0",
+   "swift": [
+    "class NSFileCoordinator"
+   ]
+  },
+  "foundation/nsfilecoordinator/coordinate(readingitemat:options:error:byaccessor:)": {
+   "ios": "5.0",
+   "swift": [
+    "func coordinate(readingItemAt url: URL, options: NSFileCoordinator.ReadingOptions = [], error outError: NSErrorPointer, byAccessor reader: (URL) -> Void)"
+   ]
+  },
+  "foundation/nsfilecoordinator/init(filepresenter:)": {
+   "ios": "5.0",
+   "swift": [
+    "init(filePresenter filePresenterOrNil: (any NSFilePresenter)?)"
+   ]
+  },
+  "foundation/nsfilecoordinator/readingoptions": {
+   "ios": "2.0",
+   "swift": [
+    "struct ReadingOptions"
+   ]
+  },
+  "foundation/nsfilepresenter": {
+   "inherits": [
+    "NSObjectProtocol"
+   ],
+   "ios": "2.0",
+   "swift": [
+    "protocol NSFilePresenter : NSObjectProtocol"
+   ]
+  },
+  "foundation/nsnotification/name-swift.struct/ctserviceradioaccesstechnologydidchange": {
+   "ios": "12.0",
+   "swift": [
+    "static let CTServiceRadioAccessTechnologyDidChange: NSNotification.Name"
+   ]
+  },
+  "foundation/nsurlrequest": {
+   "inherits": [
+    "NSObject"
+   ],
+   "ios": "2.0",
+   "swift": [
+    "class NSURLRequest"
+   ]
+  },
+  "foundation/nsurlrequest/cachepolicy-swift.enum": {
+   "ios": "2.0",
+   "swift": [
+    "enum CachePolicy"
+   ]
+  },
+  "foundation/nsurlrequest/cachepolicy-swift.enum/useprotocolcachepolicy": {
+   "ios": "2.0",
+   "swift": [
+    "case useProtocolCachePolicy"
+   ]
+  },
+  "foundation/nsuseractivity": {
+   "inherits": [
+    "NSObject"
+   ],
+   "ios": "8.0",
+   "swift": [
+    "class NSUserActivity"
+   ]
+  },
+  "foundation/url/resolvingsymlinksinpath()": {
+   "ios": "8.0",
+   "swift": [
+    "func resolvingSymlinksInPath() -> URL"
+   ]
+  },
+  "foundation/url/resourcevalues(forkeys:)": {
+   "ios": "8.0",
+   "swift": [
+    "func resourceValues(forKeys keys: Set<URLResourceKey>) throws -> URLResourceValues"
+   ]
+  },
+  "foundation/url/setresourcevalues(_:)": {
+   "ios": "8.0",
+   "swift": [
+    "mutating func setResourceValues(_ values: URLResourceValues) throws"
+   ]
+  },
+  "foundation/url/startaccessingsecurityscopedresource()": {
+   "ios": "8.0",
+   "swift": [
+    "func startAccessingSecurityScopedResource() -> Bool"
+   ]
+  },
+  "foundation/url/stopaccessingsecurityscopedresource()": {
+   "ios": "8.0",
+   "swift": [
+    "func stopAccessingSecurityScopedResource()"
+   ]
+  },
+  "foundation/urlcache": {
+   "inherits": [
+    "NSObject"
+   ],
+   "ios": "2.0",
+   "swift": [
+    "class URLCache"
+   ]
+  },
+  "foundation/urlcache/removeallcachedresponses()": {
+   "ios": "2.0",
+   "swift": [
+    "func removeAllCachedResponses()"
+   ]
+  },
+  "foundation/urlcache/shared": {
+   "ios": "2.0",
+   "swift": [
+    "class var shared: URLCache { get set }"
+   ]
+  },
+  "foundation/urlrequest": {
+   "ios": "8.0",
+   "swift": [
+    "struct URLRequest"
+   ]
+  },
+  "foundation/urlrequest/cachepolicy-swift.typealias": {
+   "ios": "8.0",
+   "swift": [
+    "typealias CachePolicy = NSURLRequest.CachePolicy"
+   ]
+  },
+  "foundation/urlrequest/init(url:cachepolicy:timeoutinterval:)": {
+   "ios": "8.0",
+   "swift": [
+    "init(url: URL, cachePolicy: URLRequest.CachePolicy = .useProtocolCachePolicy, timeoutInterval: TimeInterval = 60.0)"
+   ]
+  },
+  "foundation/urlrequest/setvalue(_:forhttpheaderfield:)": {
+   "ios": "8.0",
+   "swift": [
+    "mutating func setValue(_ value: String?, forHTTPHeaderField field: String)"
+   ]
+  },
+  "foundation/urlresourcevalues/filesize": {
+   "ios": "8.0",
+   "swift": [
+    "var fileSize: Int? { get }"
+   ]
+  },
+  "foundation/urlresourcevalues/isexcludedfrombackup": {
+   "ios": "8.0",
+   "swift": [
+    "var isExcludedFromBackup: Bool? { get set }"
+   ]
+  },
+  "foundation/urlresourcevalues/isregularfile": {
+   "ios": "8.0",
+   "swift": [
+    "var isRegularFile: Bool? { get }"
+   ]
+  },
+  "foundation/urlresponse": {
+   "inherits": [
+    "NSObject"
+   ],
+   "ios": "2.0",
+   "swift": [
+    "class URLResponse"
+   ]
+  },
+  "foundation/urlsession": {
+   "inherits": [
+    "NSObject"
+   ],
+   "ios": "7.0",
+   "swift": [
+    "class URLSession"
+   ]
+  },
+  "foundation/urlsession/downloadtask(with:completionhandler:)-4a84s": {
+   "ios": "2.0",
+   "swift": [
+    "func downloadTask(with request: URLRequest, completionHandler: @escaping @Sendable (URL?, URLResponse?, (any Error)?) -> Void) -> URLSessionDownloadTask"
+   ]
+  },
+  "foundation/urlsession/finishtasksandinvalidate()": {
+   "ios": "7.0",
+   "swift": [
+    "func finishTasksAndInvalidate()"
+   ]
+  },
+  "foundation/urlsession/init(configuration:)": {
+   "ios": "7.0",
+   "swift": [
+    "init(configuration: URLSessionConfiguration)"
+   ]
+  },
+  "foundation/urlsessionconfiguration": {
+   "inherits": [
+    "NSObject"
+   ],
+   "ios": "7.0",
+   "swift": [
+    "class URLSessionConfiguration"
+   ]
+  },
+  "foundation/urlsessionconfiguration/ephemeral": {
+   "ios": "7.0",
+   "swift": [
+    "class var ephemeral: URLSessionConfiguration { get }"
+   ]
+  },
+  "foundation/urlsessionconfiguration/timeoutintervalforrequest": {
+   "ios": "7.0",
+   "swift": [
+    "var timeoutIntervalForRequest: TimeInterval { get set }"
+   ]
+  },
+  "foundation/urlsessionconfiguration/timeoutintervalforresource": {
+   "ios": "7.0",
+   "swift": [
+    "var timeoutIntervalForResource: TimeInterval { get set }"
+   ]
+  },
+  "foundation/urlsessiondownloadtask": {
+   "inherits": [
+    "URLSessionTask"
+   ],
+   "ios": "7.0",
+   "swift": [
+    "class URLSessionDownloadTask"
+   ]
+  },
+  "foundation/urlsessiontask": {
+   "inherits": [
+    "NSObject"
+   ],
+   "ios": "7.0",
+   "swift": [
+    "class URLSessionTask"
+   ]
+  },
+  "foundation/urlsessiontask/resume()": {
+   "ios": "7.0",
+   "swift": [
+    "func resume()"
+   ]
+  },
+  "uikit/uiapplication": {
+   "inherits": [
+    "UIResponder"
+   ],
+   "ios": "2.0",
+   "swift": [
+    "@MainActor class UIApplication"
+   ]
+  },
+  "uikit/uiapplication/launchoptionskey": {
+   "ios": null,
+   "swift": [
+    "struct LaunchOptionsKey"
+   ]
+  },
+  "uikit/uiapplication/userdidtakescreenshotnotification": {
+   "ios": "7.0",
+   "swift": [
+    "nonisolated class let userDidTakeScreenshotNotification: NSNotification.Name"
+   ]
+  },
+  "uikit/uiapplicationdelegate": {
+   "inherits": [
+    "NSObjectProtocol"
+   ],
+   "ios": null,
+   "swift": [
+    "@MainActor protocol UIApplicationDelegate : NSObjectProtocol"
+   ]
+  },
+  "uikit/uiapplicationdelegate/application(_:configurationforconnecting:options:)": {
+   "ios": "13.0",
+   "swift": [
+    "optional func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration"
+   ]
+  },
+  "uikit/uiapplicationdelegate/application(_:didfinishlaunchingwithoptions:)": {
+   "ios": "3.0",
+   "swift": [
+    "optional func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool"
+   ]
+  },
+  "uikit/uiapplicationdelegate/applicationprotecteddatadidbecomeavailable(_:)": {
+   "ios": "4.0",
+   "swift": [
+    "optional func applicationProtectedDataDidBecomeAvailable(_ application: UIApplication)"
+   ]
+  },
+  "uikit/uiapplicationdelegate/window": {
+   "ios": "5.0",
+   "swift": [
+    "optional var window: UIWindow? { get set }"
+   ]
+  },
+  "uikit/uicolor": {
+   "inherits": [
+    "NSObject"
+   ],
+   "ios": "2.0",
+   "swift": [
+    "class UIColor"
+   ]
+  },
+  "uikit/uicolor/black": {
+   "ios": "2.0",
+   "swift": [
+    "class var black: UIColor { get }"
+   ]
+  },
+  "uikit/uiopenurlcontext": {
+   "inherits": [
+    "NSObject"
+   ],
+   "ios": "13.0",
+   "swift": [
+    "@MainActor class UIOpenURLContext"
+   ]
+  },
+  "uikit/uiopenurlcontext/url": {
+   "ios": "13.0",
+   "swift": [
+    "var url: URL { get }"
+   ]
+  },
+  "uikit/uiresponder": {
+   "inherits": [
+    "NSObject"
+   ],
+   "ios": "2.0",
+   "swift": [
+    "@MainActor class UIResponder"
+   ]
+  },
+  "uikit/uiscene": {
+   "inherits": [
+    "UIResponder"
+   ],
+   "ios": "13.0",
+   "swift": [
+    "@MainActor class UIScene"
+   ]
+  },
+  "uikit/uiscene/connectionoptions": {
+   "inherits": [
+    "NSObject"
+   ],
+   "ios": "13.0",
+   "swift": [
+    "@MainActor class ConnectionOptions"
+   ]
+  },
+  "uikit/uiscene/connectionoptions/urlcontexts": {
+   "ios": "13.0",
+   "swift": [
+    "var urlContexts: Set<UIOpenURLContext> { get }"
+   ]
+  },
+  "uikit/uisceneconfiguration": {
+   "inherits": [
+    "NSObject"
+   ],
+   "ios": "13.0",
+   "swift": [
+    "@MainActor class UISceneConfiguration"
+   ]
+  },
+  "uikit/uisceneconfiguration/delegateclass": {
+   "ios": "13.0",
+   "swift": [
+    "var delegateClass: AnyClass? { get set }"
+   ]
+  },
+  "uikit/uisceneconfiguration/init(name:sessionrole:)": {
+   "ios": "13.0",
+   "swift": [
+    "init(name: String?, sessionRole: UISceneSession.Role)"
+   ]
+  },
+  "uikit/uiscenedelegate": {
+   "inherits": [
+    "NSObjectProtocol"
+   ],
+   "ios": "13.0",
+   "swift": [
+    "@MainActor protocol UISceneDelegate : NSObjectProtocol"
+   ]
+  },
+  "uikit/uiscenedelegate/scene(_:continue:)": {
+   "ios": "13.0",
+   "swift": [
+    "optional func scene(_ scene: UIScene, continue userActivity: NSUserActivity)"
+   ]
+  },
+  "uikit/uiscenedelegate/scene(_:openurlcontexts:)": {
+   "ios": "13.0",
+   "swift": [
+    "optional func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>)"
+   ]
+  },
+  "uikit/uiscenedelegate/scene(_:willconnectto:options:)": {
+   "ios": "13.0",
+   "swift": [
+    "optional func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions)"
+   ]
+  },
+  "uikit/uiscenedelegate/scenedidenterbackground(_:)": {
+   "ios": "13.0",
+   "swift": [
+    "optional func sceneDidEnterBackground(_ scene: UIScene)"
+   ]
+  },
+  "uikit/uiscenedelegate/scenewillenterforeground(_:)": {
+   "ios": "13.0",
+   "swift": [
+    "optional func sceneWillEnterForeground(_ scene: UIScene)"
+   ]
+  },
+  "uikit/uiscenesession": {
+   "inherits": [
+    "NSObject"
+   ],
+   "ios": "13.0",
+   "swift": [
+    "@MainActor class UISceneSession"
+   ]
+  },
+  "uikit/uiscenesession/role-swift.property": {
+   "ios": "13.0",
+   "swift": [
+    "var role: UISceneSession.Role { get }"
+   ]
+  },
+  "uikit/uiscenesession/role-swift.struct": {
+   "ios": "13.0",
+   "swift": [
+    "struct Role"
+   ]
+  },
+  "uikit/uiview": {
+   "inherits": [
+    "UIResponder"
+   ],
+   "ios": "2.0",
+   "swift": [
+    "@MainActor class UIView"
+   ]
+  },
+  "uikit/uiview/addsubview(_:)": {
+   "ios": null,
+   "swift": [
+    "func addSubview(_ view: UIView)"
+   ]
+  },
+  "uikit/uiview/autoresizingmask-swift.property": {
+   "ios": null,
+   "swift": [
+    "var autoresizingMask: UIView.AutoresizingMask { get set }"
+   ]
+  },
+  "uikit/uiview/autoresizingmask-swift.struct": {
+   "ios": null,
+   "swift": [
+    "struct AutoresizingMask"
+   ]
+  },
+  "uikit/uiview/autoresizingmask-swift.struct/flexibleheight": {
+   "ios": null,
+   "swift": [
+    "static var flexibleHeight: UIView.AutoresizingMask { get }"
+   ]
+  },
+  "uikit/uiview/autoresizingmask-swift.struct/flexiblewidth": {
+   "ios": null,
+   "swift": [
+    "static var flexibleWidth: UIView.AutoresizingMask { get }"
+   ]
+  },
+  "uikit/uiview/backgroundcolor": {
+   "ios": null,
+   "swift": [
+    "@NSCopying var backgroundColor: UIColor? { get set }"
+   ]
+  },
+  "uikit/uiview/bounds": {
+   "ios": null,
+   "swift": [
+    "var bounds: CGRect { get set }"
+   ]
+  },
+  "uikit/uiview/init(frame:)": {
+   "ios": "2.0",
+   "swift": [
+    "init(frame: CGRect)"
+   ]
+  },
+  "uikit/uiview/removefromsuperview()": {
+   "ios": null,
+   "swift": [
+    "func removeFromSuperview()"
+   ]
+  },
+  "uikit/uiviewcontroller": {
+   "inherits": [
+    "UIResponder"
+   ],
+   "ios": "2.0",
+   "swift": [
+    "@MainActor class UIViewController"
+   ]
+  },
+  "uikit/uiwindow": {
+   "inherits": [
+    "UIView"
+   ],
+   "ios": "2.0",
+   "swift": [
+    "@MainActor class UIWindow"
+   ]
+  },
+  "uikit/uiwindow/init(windowscene:)": {
+   "ios": "13.0",
+   "swift": [
+    "init(windowScene: UIWindowScene)"
+   ]
+  },
+  "uikit/uiwindow/makekeyandvisible()": {
+   "ios": "2.0",
+   "swift": [
+    "func makeKeyAndVisible()"
+   ]
+  },
+  "uikit/uiwindow/rootviewcontroller": {
+   "ios": "4.0",
+   "swift": [
+    "var rootViewController: UIViewController? { get set }"
+   ]
+  },
+  "uikit/uiwindowscene": {
+   "inherits": [
+    "UIScene"
+   ],
+   "ios": "13.0",
+   "swift": [
+    "@MainActor class UIWindowScene"
+   ]
+  },
+  "uikit/uiwindowscenedelegate": {
+   "inherits": [
+    "NSObjectProtocol",
+    "UISceneDelegate"
+   ],
+   "ios": "13.0",
+   "swift": [
+    "@MainActor protocol UIWindowSceneDelegate : UISceneDelegate"
+   ]
+  },
+  "uikit/uiwindowscenedelegate/window": {
+   "ios": "13.0",
+   "swift": [
+    "optional var window: UIWindow? { get set }"
+   ]
+  },
+  "usernotifications/unauthorizationoptions": {
+   "ios": "10.0",
+   "swift": [
+    "struct UNAuthorizationOptions"
+   ]
+  },
+  "usernotifications/unauthorizationoptions/alert": {
+   "ios": "10.0",
+   "swift": [
+    "static var alert: UNAuthorizationOptions { get }"
+   ]
+  },
+  "usernotifications/unauthorizationoptions/sound": {
+   "ios": "10.0",
+   "swift": [
+    "static var sound: UNAuthorizationOptions { get }"
+   ]
+  },
+  "usernotifications/unmutablenotificationcontent": {
+   "inherits": [
+    "UNNotificationContent"
+   ],
+   "ios": "10.0",
+   "swift": [
+    "class UNMutableNotificationContent"
+   ]
+  },
+  "usernotifications/unmutablenotificationcontent/body": {
+   "ios": "10.0",
+   "swift": [
+    "var body: String { get set }"
+   ]
+  },
+  "usernotifications/unmutablenotificationcontent/sound": {
+   "ios": "10.0",
+   "swift": [
+    "@NSCopying var sound: UNNotificationSound? { get set }"
+   ]
+  },
+  "usernotifications/unmutablenotificationcontent/title": {
+   "ios": "10.0",
+   "swift": [
+    "var title: String { get set }"
+   ]
+  },
+  "usernotifications/unnotification": {
+   "inherits": [
+    "NSObject"
+   ],
+   "ios": "10.0",
+   "swift": [
+    "class UNNotification"
+   ]
+  },
+  "usernotifications/unnotificationcontent": {
+   "inherits": [
+    "NSObject"
+   ],
+   "ios": "10.0",
+   "swift": [
+    "class UNNotificationContent"
+   ]
+  },
+  "usernotifications/unnotificationpresentationoptions": {
+   "ios": "10.0",
+   "swift": [
+    "struct UNNotificationPresentationOptions"
+   ]
+  },
+  "usernotifications/unnotificationpresentationoptions/banner": {
+   "ios": "14.0",
+   "swift": [
+    "static var banner: UNNotificationPresentationOptions { get }"
+   ]
+  },
+  "usernotifications/unnotificationpresentationoptions/list": {
+   "ios": "14.0",
+   "swift": [
+    "static var list: UNNotificationPresentationOptions { get }"
+   ]
+  },
+  "usernotifications/unnotificationpresentationoptions/sound": {
+   "ios": "10.0",
+   "swift": [
+    "static var sound: UNNotificationPresentationOptions { get }"
+   ]
+  },
+  "usernotifications/unnotificationrequest": {
+   "inherits": [
+    "NSObject"
+   ],
+   "ios": "10.0",
+   "swift": [
+    "class UNNotificationRequest"
+   ]
+  },
+  "usernotifications/unnotificationrequest/identifier": {
+   "ios": "10.0",
+   "swift": [
+    "var identifier: String { get }"
+   ]
+  },
+  "usernotifications/unnotificationrequest/init(identifier:content:trigger:)": {
+   "ios": "10.0",
+   "swift": [
+    "convenience init(identifier: String, content: UNNotificationContent, trigger: UNNotificationTrigger?)"
+   ]
+  },
+  "usernotifications/unnotificationresponse": {
+   "inherits": [
+    "NSObject"
+   ],
+   "ios": "10.0",
+   "swift": [
+    "class UNNotificationResponse"
+   ]
+  },
+  "usernotifications/unnotificationsound": {
+   "inherits": [
+    "NSObject"
+   ],
+   "ios": "10.0",
+   "swift": [
+    "class UNNotificationSound"
+   ]
+  },
+  "usernotifications/unnotificationsound/default": {
+   "ios": "10.0",
+   "swift": [
+    "@NSCopying class var `default`: UNNotificationSound { get }"
+   ]
+  },
+  "usernotifications/unnotificationtrigger": {
+   "inherits": [
+    "NSObject"
+   ],
+   "ios": "10.0",
+   "swift": [
+    "class UNNotificationTrigger"
+   ]
+  },
+  "usernotifications/untimeintervalnotificationtrigger": {
+   "inherits": [
+    "UNNotificationTrigger"
+   ],
+   "ios": "10.0",
+   "swift": [
+    "class UNTimeIntervalNotificationTrigger"
+   ]
+  },
+  "usernotifications/untimeintervalnotificationtrigger/init(timeinterval:repeats:)": {
+   "ios": "10.0",
+   "swift": [
+    "convenience init(timeInterval: TimeInterval, repeats: Bool)"
+   ]
+  },
+  "usernotifications/unusernotificationcenter": {
+   "inherits": [
+    "NSObject"
+   ],
+   "ios": "10.0",
+   "swift": [
+    "class UNUserNotificationCenter"
+   ]
+  },
+  "usernotifications/unusernotificationcenter/add(_:withcompletionhandler:)": {
+   "ios": "10.0",
+   "swift": [
+    "func add(_ request: UNNotificationRequest, withCompletionHandler completionHandler: (@Sendable ((any Error)?) -> Void)? = nil)",
+    "func add(_ request: UNNotificationRequest) async throws"
+   ]
+  },
+  "usernotifications/unusernotificationcenter/current()": {
+   "ios": "10.0",
+   "swift": [
+    "class func current() -> UNUserNotificationCenter"
+   ]
+  },
+  "usernotifications/unusernotificationcenter/getpendingnotificationrequests(completionhandler:)": {
+   "ios": "10.0",
+   "swift": [
+    "func getPendingNotificationRequests(completionHandler: @escaping @Sendable ([UNNotificationRequest]) -> Void)",
+    "func pendingNotificationRequests() async -> [UNNotificationRequest]"
+   ]
+  },
+  "usernotifications/unusernotificationcenter/removealldeliverednotifications()": {
+   "ios": "10.0",
+   "swift": [
+    "func removeAllDeliveredNotifications()"
+   ]
+  },
+  "usernotifications/unusernotificationcenter/removeallpendingnotificationrequests()": {
+   "ios": "10.0",
+   "swift": [
+    "func removeAllPendingNotificationRequests()"
+   ]
+  },
+  "usernotifications/unusernotificationcenter/removedeliverednotifications(withidentifiers:)": {
+   "ios": "10.0",
+   "swift": [
+    "func removeDeliveredNotifications(withIdentifiers identifiers: [String])"
+   ]
+  },
+  "usernotifications/unusernotificationcenter/removependingnotificationrequests(withidentifiers:)": {
+   "ios": "10.0",
+   "swift": [
+    "func removePendingNotificationRequests(withIdentifiers identifiers: [String])"
+   ]
+  },
+  "usernotifications/unusernotificationcenter/requestauthorization(options:completionhandler:)": {
+   "ios": "10.0",
+   "swift": [
+    "func requestAuthorization(options: UNAuthorizationOptions = [], completionHandler: @escaping @Sendable (Bool, (any Error)?) -> Void)",
+    "func requestAuthorization(options: UNAuthorizationOptions = []) async throws -> Bool"
+   ]
+  },
+  "webkit/wkwebsitedatastore": {
+   "inherits": [
+    "NSObject"
+   ],
+   "ios": "9.0",
+   "swift": [
+    "@MainActor class WKWebsiteDataStore"
+   ]
+  },
+  "webkit/wkwebsitedatastore/allwebsitedatatypes()": {
+   "ios": "9.0",
+   "swift": [
+    "class func allWebsiteDataTypes() -> Set<String>"
+   ]
+  },
+  "webkit/wkwebsitedatastore/default()": {
+   "ios": "9.0",
+   "swift": [
+    "class func `default`() -> WKWebsiteDataStore"
+   ]
+  },
+  "webkit/wkwebsitedatastore/removedata(oftypes:modifiedsince:completionhandler:)": {
+   "ios": "9.0",
+   "swift": [
+    "func removeData(ofTypes dataTypes: Set<String>, modifiedSince date: Date, completionHandler: @escaping @MainActor @Sendable () -> Void)",
+    "func removeData(ofTypes dataTypes: Set<String>, modifiedSince date: Date) async"
+   ]
+  },
+  "webkit/wkwebsitedatatypediskcache": {
+   "ios": "9.0",
+   "swift": [
+    "let WKWebsiteDataTypeDiskCache: String"
+   ]
+  },
+  "webkit/wkwebsitedatatypememorycache": {
+   "ios": "9.0",
+   "swift": [
+    "let WKWebsiteDataTypeMemoryCache: String"
+   ]
+  },
+  "webkit/wkwebview": {
+   "inherits": [
+    "NSView",
+    "UIView"
+   ],
+   "ios": "8.0",
+   "swift": [
+    "@MainActor class WKWebView"
+   ]
+  },
+  "webkit/wkwebview/evaluatejavascript(_:completionhandler:)": {
+   "ios": "8.0",
+   "swift": [
+    "func evaluateJavaScript(_ javaScriptString: String, completionHandler: (@MainActor @Sendable (Any?, (any Error)?) -> Void)? = nil)",
+    "func evaluateJavaScript(_ javaScriptString: String) async throws -> Any?"
+   ]
+  }
+ },
+ "read": "2026-12-30",
+ "reasons": {
+  "NSPrivacyAccessedAPICategoryActiveKeyboards": [
+   "3EC4.1",
+   "54BD.1"
+  ],
+  "NSPrivacyAccessedAPICategoryDiskSpace": [
+   "7D9E.1",
+   "85F4.1",
+   "B728.1",
+   "E174.1"
+  ],
+  "NSPrivacyAccessedAPICategoryFileTimestamp": [
+   "0A2A.1",
+   "3B52.1",
+   "C617.1",
+   "DDA9.1"
+  ],
+  "NSPrivacyAccessedAPICategorySystemBootTime": [
+   "35F9.1",
+   "3D61.1",
+   "8FFB.1"
+  ],
+  "NSPrivacyAccessedAPICategoryUserDefaults": [
+   "1C8F.1",
+   "AC6B.1",
+   "C56D.1",
+   "CA92.1"
+  ]
+ },
+ "source": "https://developer.apple.com/documentation/<page>"
+}

@@ -1,0 +1,50 @@
+node_modules/
+ios/App/build/
+ios/App/public/
+ios/App/App/public/
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/app/src/main/assets/public/
+.DS_Store
+*.log
+# sysdiagnose captures and anything decoded from them (contain IMSI/IMEI/phone numbers)
+sysdiagnose*
+!scripts/sysdiagnose2csv.sh
+*.logarchive*
+*.tracev3
+*.acp
+*.commcenter.log
+*.commcenter.csv
+*.cells.csv
+cells*.csv
+*.dump.txt
+dump*.txt
+packets*.txt
+# reports saved in the app: the full one names cells, places and times
+unidentified-report*
+# the unified-log parser's list of what it could not read
+issues.jsonl
+# files of scripts/iphone-bridge.py, tracks, and map extracts (their outline shows the area somebody looks at)
+iphone-logs*
+*.ndjson
+*.ndjson.gz
+*.gpx
+*.pmtiles
+# keys and secrets
+*.jks
+*.keystore
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+.env
+.env.*
+.dev.vars
+# local settings and notes of coding assistants (they can quote captures)
+.claude/
+CLAUDE_CODE_PROMPT.md
+__pycache__/
+wasm/vendor/
+wasm/target/

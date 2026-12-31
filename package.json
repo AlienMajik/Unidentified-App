@@ -1,0 +1,25 @@
+{
+  "name": "unidentified",
+  "version": "1.0.3",
+  "description": "Unidentified Base Station Detector",
+  "main": "index.js",
+  "scripts": {
+    "sync": "cap sync",
+    "ios": "cap sync ios",
+    "android": "cap sync android",
+    "capacitor:copy:after": "node scripts/store-www.js --hook"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "GPL-3.0-only",
+  "dependencies": {
+    "@capacitor/android": "^8.6.0",
+    "@capacitor/cli": "^8.6.0",
+    "@capacitor/core": "^8.6.0",
+    "@capacitor/ios": "^8.6.0"
+  },
+  "private": true,
+  "devDependencies": {
+    "playwright": "^1.65.0"
+  }
+}

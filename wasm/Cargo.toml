@@ -1,0 +1,27 @@
+[package]
+name = "unidentified-unifiedlog"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Unidentified: in-browser decoder for the telephony entries of an iPhone sysdiagnose unified log (tracev3)"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Apache-2.0 unified-log parser (see NOTICE); pinned to the revision the desktop pipeline was validated with.
+# Vendored by scripts/build-wasm.sh from https://github.com/mandiant/macos-UnifiedLogs @ 3d5b27a1e2632e6ddca44b25e1d7e37d709114f9
+# with unifiedlogs-wasm32.patch (u64 → usize casts for the 32-bit wasm target, limits for damaged and hostile files, a count of
+# the bytes that could not be read). vendor/ is gitignored.
+macos-unifiedlogs = { path = "vendor/macos-UnifiedLogs" }
+serde_json = "1"
+base64 = "0.22"
+uuid = "1"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

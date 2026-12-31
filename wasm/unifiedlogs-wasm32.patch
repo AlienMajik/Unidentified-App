@@ -1,0 +1,337 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index 2e4c3a5..60a8758 100755
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -19,7 +19,7 @@ byteorder = "1.5.0"
+ plist = "1.10.3"
+ uuid = { version = "1.29.0", default-features = false, features = ["serde"] }
+ base64 = "0.23.1"
+-chrono = { version = "0.4.45", features = ["serde"] }
++chrono = { version = "0.4.45", default-features = false, features = ["std", "clock", "serde"] }   # no wasmbind: keeps wasm-bindgen out of the wasm32 build
+ sunlight = "0.2.0"
+ strum = { version = "0.28.0", features = ["derive"] }
+ thiserror = "2.0.21"
+diff --git a/src/catalog.rs b/src/catalog.rs
+index b75fefa..a701f6e 100644
+--- a/src/catalog.rs
++++ b/src/catalog.rs
+@@ -207,7 +207,7 @@ impl<'a> RawCatalogChunk<'a> {
+         // So there may be padding at the end
+         const PERSONA_HEADER_SIZE: u64 = 12;
+         let padding_size = anticipated_padding_size_8(u64::from(count), PERSONA_HEADER_SIZE);
+-        let (remaining, _padding) = take(padding_size)(input)?;
++        let (remaining, _padding) = take(padding_size as usize)(input)?;
+         input = remaining;
+ 
+         // Includes end of string character
+@@ -216,7 +216,7 @@ impl<'a> RawCatalogChunk<'a> {
+         // Now get the UUIDs
+         // Each is 37 bytes in size (UUID size + end of string character ('0'))
+         for entry in &mut personas {
+-            let (remaining, uuid_data) = take(UUID_STRING_SIZE)(input)?;
++            let (remaining, uuid_data) = take(UUID_STRING_SIZE as usize)(input)?;
+             let (_, uuid) = utf8_str_from_cstring(uuid_data)?;
+ 
+             entry.uuid = uuid;
+@@ -225,7 +225,7 @@ impl<'a> RawCatalogChunk<'a> {
+         }
+ 
+         let padding_size = anticipated_padding_size_8(u64::from(count), UUID_STRING_SIZE);
+-        let (remaining, _padding) = take(padding_size)(input)?;
++        let (remaining, _padding) = take(padding_size as usize)(input)?;
+         input = remaining;
+ 
+         Ok((input, personas))
+diff --git a/src/chunk.rs b/src/chunk.rs
+index 00d9785..65962d8 100644
+--- a/src/chunk.rs
++++ b/src/chunk.rs
+@@ -63,6 +63,11 @@ impl<'a> ChunksReader<'a> {
+             inner: RawChunksReader::new(input),
+         }
+     }
++
++    /// What lies behind the chunks read so far.
++    pub(crate) fn rest(&self) -> &'a [u8] {
++        self.inner.rest()
++    }
+ }
+ 
+ /// A reader that can be used iterate through the
+@@ -92,6 +97,16 @@ impl<'a> ChunkSetReader<'a> {
+         self.current_offset = 0;
+     }
+ 
++    /// Unpacked bytes behind the chunks read so far.
++    pub(crate) fn unread(&self) -> usize {
++        self.len().saturating_sub(self.current_offset)
++    }
++
++    /// Unpacked size of the whole set.
++    pub(crate) fn len(&self) -> usize {
++        self.payload.as_bytes().len()
++    }
++
+     #[allow(clippy::should_implement_trait)]
+     pub fn next(&mut self) -> Option<Result<RawChunk<'_>, ParseError>> {
+         let data = self.payload.as_bytes();
+@@ -127,7 +142,7 @@ impl<'a> ChunkSetReader<'a> {
+         let data_and_tail = remaining;
+ 
+         let (remaining, chunk_data) =
+-            match take::<u64, &[u8], nom::error::Error<&[u8]>>(preamble.data_size)(remaining) {
++            match take::<usize, &[u8], nom::error::Error<&[u8]>>(preamble.data_size as usize)(remaining) {
+                 Ok(ok) => ok,
+                 Err(e) => {
+                     self.current_offset = data.len();
+diff --git a/src/chunks/mod.rs b/src/chunks/mod.rs
+index e6edf18..fe63ed3 100644
+--- a/src/chunks/mod.rs
++++ b/src/chunks/mod.rs
+@@ -51,6 +51,10 @@ impl ChunkTag {
+     }
+ }
+ 
++/// Largest size a chunkset may unpack to. Apple's hold 64 KB; a file can claim 4 GB in 40 bytes, and the memory is
++/// taken before the data is looked at.
++pub(crate) const MAX_UNPACKED: usize = 1 << 20;
++
+ /// Size of the preamble in bytes: `tag`(4) + `sub_tag`(4) + `data_size`(8) = 16.
+ pub const PREAMBLE_SIZE: usize = 16;
+ 
+@@ -158,6 +162,13 @@ impl<'a> ChunksetPayload<'a> {
+                         Some("chunkset compressed payload"),
+                     ));
+                 };
++                if uncompressed_size as usize > MAX_UNPACKED {
++                    return Err(ParseError::decompress_error(
++                        0,
++                        format!("unpacked size {uncompressed_size} is over the limit"),
++                        Some("chunkset LZ4 decompress"),
++                    ));
++                }
+                 let decompressed = lz4_flex::decompress(payload, uncompressed_size as usize)
+                     .map_err(|e| {
+                         ParseError::decompress_error(
+diff --git a/src/chunks_reader.rs b/src/chunks_reader.rs
+index f516848..43c4cb4 100644
+--- a/src/chunks_reader.rs
++++ b/src/chunks_reader.rs
+@@ -30,6 +30,11 @@ impl<'a> RawChunksReader<'a> {
+     pub fn new(input: &'a [u8]) -> Self {
+         Self { input, padding: 8 }
+     }
++
++    /// What lies behind the chunks read so far.
++    pub(crate) fn rest(&self) -> &'a [u8] {
++        self.input
++    }
+ }
+ 
+ impl<'a> Iterator for RawChunksReader<'a> {
+@@ -48,7 +53,7 @@ impl<'a> Iterator for RawChunksReader<'a> {
+         // Capture data_and_tail before scoping: everything from data start to end of buffer.
+         let data_and_tail = input;
+ 
+-        let (input, data) = match take(preamble.data_size)(input) {
++        let (input, data) = match take(preamble.data_size as usize)(input) {
+             Ok(ok) => ok,
+             Err(e) => return Some(Err(e.to_parse_error())),
+         };
+diff --git a/src/lzbitmap.rs b/src/lzbitmap.rs
+index 78a2e01..ecdc5ab 100644
+--- a/src/lzbitmap.rs
++++ b/src/lzbitmap.rs
+@@ -59,6 +59,11 @@ pub(crate) fn lzbitmap_decompress(data: &[u8]) -> nom::IResult<&[u8], Vec<u8>> {
+             break;
+         }
+ 
++        if decom_buf.len() + decom_size as usize > crate::chunks::MAX_UNPACKED {
++            error!("LZBITMAP data unpacks to more than the limit");
++            return Err(nom::Err::Failure(Error::new(input, ErrorKind::TooLarge)));
++        }
++
+         if decom_size > max_chunk {
+             error!(
+                 "Chunk decompressed size is larger ({decom_size}) than expected max chunk size: {max_chunk}"
+diff --git a/src/tracev3/mod.rs b/src/tracev3/mod.rs
+index d10f136..afbf7a0 100644
+--- a/src/tracev3/mod.rs
++++ b/src/tracev3/mod.rs
+@@ -34,6 +34,14 @@ use uuid::Uuid;
+ mod oversize;
+ pub use oversize::OversizeCache;
+ 
++/// Most unpacked bytes of one file, and of all files read with one cache. 4 KB can unpack to 1 MB again and again, and going through
++/// that takes minutes. Real files of an iPhone hold up to 48 MB, a whole archive 1.2 GB.
++const MAX_FILE_UNPACKED: u64 = 256 << 20;
++const MAX_ALL_UNPACKED: u64 = 4 << 30;
++
++/// Unpacked bytes that may wait for the simpledump and statedump passes.
++const MAX_HELD: usize = 32 << 20;
++
+ // ---------------------------------------------------------------------------
+ // Public API
+ // ---------------------------------------------------------------------------
+@@ -61,10 +69,22 @@ pub fn visit_tracev3<'d, 's: 'd, O: VisitOutcome>(
+     let mut current_catalog: Option<RawCatalogChunk<'d>> = None;
+     let mut deferred_readers: Vec<ChunkSetReader<'d>> = Vec::new();
+ 
+-    for top_chunk in ChunksReader::new(data) {
++    let mut chunks = ChunksReader::new(data);
++    let mut held = 0;
++    let unpacked_before = oversize_cache.unpacked.get();
++
++    loop {
++        let rest = chunks.rest();
++        let Some(top_chunk) = chunks.next() else {
++            break;
++        };
+         let top_chunk = match top_chunk {
+             Ok(c) => c,
+             Err(e) => {
++                // Zeros at the end are padding, not damage
++                if rest.iter().any(|b| *b != 0) {
++                    oversize_cache.add_lost(rest.len());
++                }
+                 warn!("Failed to parse top chunk: {e}");
+                 break;
+             }
+@@ -106,13 +126,25 @@ pub fn visit_tracev3<'d, 's: 'd, O: VisitOutcome>(
+                 current_catalog = Some(c);
+             }
+             TopChunk::Chunkset(mut reader) => {
++                let unpacked = oversize_cache.unpacked.get() + reader.len() as u64;
++                if unpacked > MAX_ALL_UNPACKED || unpacked - unpacked_before > MAX_FILE_UNPACKED {
++                    oversize_cache.add_lost(rest.len());
++                    warn!("Log unpacks to more than the limit");
++                    break;
++                }
++                oversize_cache.unpacked.set(unpacked);
+                 // Single pass: Oversize + Firehose emitted immediately.
+                 // Simpledump/Statedump deferred until catalog boundary.
+                 let mut has_deferred = false;
+-                while let Some(inner) = reader.next() {
++                loop {
++                    let unread = reader.unread();
++                    let Some(inner) = reader.next() else {
++                        break;
++                    };
+                     let inner = match inner {
+                         Ok(c) => c,
+                         Err(e) => {
++                            oversize_cache.add_lost(unread);
+                             warn!("Failed to parse inner chunk: {e}");
+                             break;
+                         }
+@@ -127,6 +159,7 @@ pub fn visit_tracev3<'d, 's: 'd, O: VisitOutcome>(
+                                 oversize_cache.insert(boot_uuid, &ov);
+                             }
+                             Err(e) => {
++                                oversize_cache.add_lost(inner.data.len());
+                                 warn!("Failed to parse oversize chunk: {}", e.to_parse_error());
+                             }
+                         },
+@@ -134,6 +167,7 @@ pub fn visit_tracev3<'d, 's: 'd, O: VisitOutcome>(
+                             let fh = match RawFirehose::parse(inner.data) {
+                                 Ok((_, fh)) => fh,
+                                 Err(e) => {
++                                    oversize_cache.add_lost(inner.data.len());
+                                     warn!("Failed to parse firehose chunk: {}", e.to_parse_error());
+                                     continue;
+                                 }
+@@ -169,10 +203,29 @@ pub fn visit_tracev3<'d, 's: 'd, O: VisitOutcome>(
+                 // Defer this reader for later simpledump/statedump passes
+                 if has_deferred {
+                     reader.reset();
++                    held += reader.len();
+                     deferred_readers.push(reader);
++                    // A file without catalog boundaries would keep every unpacked set in memory
++                    if held > MAX_HELD {
++                        held = 0;
++                        if flush_deferred_entries(
++                            &mut deferred_readers,
++                            &current_header,
++                            &current_catalog,
++                            resolver,
++                            strings,
++                            &evidence,
++                            &mut callback,
++                        )
++                        .is_break()
++                        {
++                            return ControlFlow::Break(());
++                        }
++                    }
+                 }
+             }
+-            TopChunk::Unknown(_) => {}
++            // Apple's files hold no other kind: a wrong length led into the middle of a chunk
++            TopChunk::Unknown(raw) => oversize_cache.add_lost(raw.data.len()),
+         }
+     }
+ 
+diff --git a/src/tracev3/oversize.rs b/src/tracev3/oversize.rs
+index 892061e..2ac4636 100644
+--- a/src/tracev3/oversize.rs
++++ b/src/tracev3/oversize.rs
+@@ -52,6 +52,10 @@ type OversizeKey = (Uuid, u32, u64, u32);
+ pub struct OversizeCache<'p> {
+     entries: FrozenMap<OversizeKey, Box<[u8]>>,
+     inserted_bytes: Cell<usize>,
++    /// Bytes the visits had to leave out: damaged chunks and what lay behind them, and payloads over `MAX_OVERSIZE`.
++    pub lost: Cell<usize>,
++    /// Unpacked bytes of all visits with this cache.
++    pub(super) unpacked: Cell<u64>,
+     /// The single enumeration of the provider's tracev3 files (empty without
+     /// a provider: misses are then final).
+     files: RefCell<Box<dyn Iterator<Item = QueuedFile<'p>> + 'p>>,
+@@ -59,12 +63,17 @@ pub struct OversizeCache<'p> {
+     pending: RefCell<VecDeque<QueuedFile<'p>>>,
+ }
+ 
++/// Most payload bytes one cache keeps.
++const MAX_OVERSIZE: usize = 128 << 20;
++
+ impl OversizeCache<'_> {
+     /// Cache without a harvest source: misses are final.
+     pub fn new() -> Self {
+         Self {
+             entries: FrozenMap::new(),
+             inserted_bytes: Cell::new(0),
++            lost: Cell::new(0),
++            unpacked: Cell::new(0),
+             files: RefCell::new(Box::new(std::iter::empty())),
+             pending: RefCell::new(VecDeque::new()),
+         }
+@@ -89,6 +98,8 @@ impl<'p> OversizeCache<'p> {
+         Self {
+             entries: FrozenMap::new(),
+             inserted_bytes: Cell::new(0),
++            lost: Cell::new(0),
++            unpacked: Cell::new(0),
+             files: RefCell::new(Box::new(files)),
+             pending: RefCell::new(VecDeque::new()),
+         }
+@@ -116,12 +127,21 @@ impl<'p> OversizeCache<'p> {
+             return;
+         }
+ 
++        if self.inserted_bytes.get() + oversize.oversize_data.len() > MAX_OVERSIZE {
++            self.add_lost(oversize.oversize_data.len());
++            return;
++        }
++
+         self.inserted_bytes
+             .set(self.inserted_bytes.get() + oversize.oversize_data.len());
+         self.entries
+             .insert(key, oversize.oversize_data.to_vec().into_boxed_slice());
+     }
+ 
++    pub(super) fn add_lost(&self, bytes: usize) {
++        self.lost.set(self.lost.get().saturating_add(bytes));
++    }
++
+     /// Atempt to retreive the `Oversize` data
+     fn get(
+         &self,

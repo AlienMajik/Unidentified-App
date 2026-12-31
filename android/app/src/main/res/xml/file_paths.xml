@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only what Capacitor's WebChromeClient needs for <input type="file" capture> (external files dir / Pictures). -->
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <external-files-path name="pictures" path="Pictures" />
+</paths>

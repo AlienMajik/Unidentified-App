@@ -1,0 +1,131 @@
+Unidentified — third-party notices
+
+Copyright (C) 2026 AlienMajik
+Unidentified is free software under the GNU General Public License, version 3 (see LICENSE). It comes without any warranty.
+Source: https://github.com/AlienMajik/Unidentified-App
+
+The apps and the hosted page carry this text together with the full licence texts in www/licences.txt, which
+scripts/make-licences.py puts together.
+
+Reading the modem packets of an iPhone (scripts/ari2cells.py and the decoder sections of www/index.html)
+
+  Written for this project from the sources below. How that was done, and what it does not prove: docs/decoder-provenance.md.
+
+  aristoteles — ARI Wireshark dissector, Tobias Kröll / SEEMOO Lab — https://github.com/seemoo-lab/aristoteles — MIT
+    Copyright (c) 2021 Tobias Kröll
+    (commit 25cb9bb5c35993ed0c74248b96f0065d5479f447: the numbers, names and layouts of ARI messages and their parts)
+
+  Facts only, no text or code taken over:
+  libqmi — https://gitlab.freedesktop.org/mobile-broadband/libqmi — LGPL-2.0-or-later
+    Copyright (C) 2012 Google Inc., 2012-2017 Aleksander Morgado, 2022 Qualcomm Innovation Center, Inc., and others.
+    (commit 1cad48593c8335b9b18992f97bf5320b110a112a: qmi-service-nas.json, qmi-service-wms.json, qmi-common.json,
+    qmi-enums-nas.h, qmi-enums-wms.h; and the published reference of libqmi-glib 1.30.8.) No libqmi file is included here;
+    scripts/make-decoder-vectors.py reads the definitions from a copy given on the command line.
+  gobi3k-sdk — https://chromium.googlesource.com/chromiumos/third_party/gobi3k-sdk — BSD-3-Clause
+    Copyright (c) 2011, Code Aurora Forum
+    (commit 825fc302e0e0ffeb2aa925da70ebc32bc5377c2b: frame, numbers and layouts of QMI messages)
+  mcm — https://git.codelinaro.org/clo/le/mdm/mcm — BSD-3-Clause
+    Copyright (c) 2013, The Linux Foundation
+    (commit 5ee10fc6f0323441d591d62bcc957615a9cd8de5: mcm_nw_v01.h, mcm_sms_v01.h: units and limits of measured values)
+  Qualcomm Telematics SDK, public reference — https://docs.qualcomm.com/doc/80-PF458-12: ranges of measured values.
+  3GPP specifications: cause numbers, network and cell codes, power scales, short messages.
+  Measurements on the project's own iPhone recordings: docs/ios-sysdiagnose-findings.md.
+
+In the Android app and on the web page only: the location lookup
+
+  NetworkLocation — https://github.com/GrapheneOS/platform_packages_apps_NetworkLocation — MIT
+    Copyright © 2024-2025 GrapheneOS
+    (commit 5d3ebf5e777affd14f30c4db90589d5817be243d)
+  ALS_Kt — https://github.com/cdr-chakotay/ALS_Kt — MIT
+    Copyright (c) [2026] [Florian Künzig]
+    (commit 7327730303207e16f60385dfa948fc2cd070322c)
+  Until 2026-12-30 this part followed BaseTrace (GPL-3.0); it was rewritten from the two projects above.
+
+End of the part on the location lookup
+
+Research this project owes ideas to
+
+  CellGuard — SEEMOO Lab, TU Darmstadt — https://github.com/seemoo-lab/CellGuard
+  BaseTrace — SEEMOO Lab, TU Darmstadt — https://github.com/seemoo-lab/BaseTrace
+    They showed that the logs of an iPhone can reveal false base stations, and how. Several detection rules follow ideas of
+    CellGuard (docs/detection.md says which), and the app reads CellGuard's export files. Until 2026-12-30 the packet reading
+    was a port of CellGuard's (GPL-3.0); it was replaced, and none of their code is included any more. Earlier versions,
+    from before this repository, contained it.
+
+mandiant/macos-UnifiedLogs — https://github.com/mandiant/macos-UnifiedLogs — Apache-2.0
+  Copyright 2022 Mandiant, Inc.
+  Used in two ways: scripts/sysdiagnose2csv.sh downloads and builds its `unifiedlog_iterator` example on the user's
+  computer (not redistributed); and www/index.html embeds a WebAssembly build of the library (crate wasm/, revision
+  3d5b27a1e2632e6ddca44b25e1d7e37d709114f9, modified for the 32-bit target) as a gzip+base64 string, so an iPhone
+  sysdiagnose can be decoded on the device. Every modification is stated in wasm/unifiedlogs-wasm32.patch.
+  scripts/build-wasm.sh fetches the pinned source into wasm/vendor/ (not committed).
+
+Rust crates linked into that WebAssembly module
+  All under the MIT licence; those marked * can also be had under Apache-2.0, used here under MIT. scripts/build-wasm.sh
+  stops when a crate is missing from this list.
+
+  base64* 0.22.1, 0.23.1             Copyright (c) 2015 Alice Maz; 2025 Alice Maz, Marshall Pierce
+  bitflags* 2.13.2                   Copyright (c) 2014 The Rust Project Developers
+  byteorder 1.5.0                    Copyright (c) 2015 Andrew Gallant
+  chrono* 0.4.45                     Copyright (c) 2014-2026 Kang Seonghoon and contributors
+  deranged* 0.5.9                    Copyright (c) 2024 Jacob Pratt et al.
+  elsa* 1.11.2                       Copyright (c) 2019 Manish Goregaokar
+  equivalent* 1.0.3                  Copyright (c) 2016-2023 the indexmap authors
+  hashbrown* 0.17.1                  Copyright (c) 2016 Amanieu d'Antras
+  indexmap* 2.14.2                   Copyright (c) 2016-2017 the indexmap authors
+  itoa* 1.0.18                       David Tolnay
+  lz4_flex 0.14.0                    Copyright (c) 2020 Pascal Seitz
+  memchr 2.8.3                       Copyright (c) 2015 Andrew Gallant
+  nom 8.0.0                          Copyright (c) 2014-2019 Geoffroy Couprie
+  num-conv* 0.2.2                    Copyright (c) Jacob Pratt
+  num-traits* 0.2.19                 Copyright (c) 2014 The Rust Project Developers
+  num_enum* 0.7.6                    Copyright (c) 2018 Daniel Wagner-Hall
+  once_cell* 1.21.4                  Aleksey Kladov
+  pin-project-lite* 0.2.17           Taiki Endo
+  plist 1.10.3                       Copyright (c) 2015 Edward Barnard
+  powerfmt* 0.2.1                    Copyright (c) 2023 Jacob Pratt et al.
+  quick-xml 0.42.0                   Copyright (c) 2016 Johann Tuffe
+  serde*, serde_core* 1.0.229        Erick Tryzelaar and David Tolnay
+  serde_json* 1.0.154                Erick Tryzelaar and David Tolnay
+  stable_deref_trait* 1.2.1          Copyright (c) 2017 Robert Grosse
+  strum 0.28.0                       Copyright (c) 2019 Peter Glotfelty
+  sunlight 0.2.0                     Copyright (c) 2024 puffyCid
+  thiserror* 2.0.21                  David Tolnay
+  time* 0.3.55, time-core* 0.1.9     Copyright (c) Jacob Pratt et al.
+  tracing 0.1.44, tracing-core 0.1.36  Copyright (c) 2019 Tokio Contributors
+  twox-hash 2.1.5                    Copyright (c) 2015 Jake Goulding
+  uuid* 1.29.1                       Copyright (c) 2014 The Rust Project Developers; 2018 Ashley Mannix, Christopher
+                                     Armstrong, Dylan DPC, Hunar Roop Kahlon
+  zmij 1.0.23                        David Tolnay
+  the Rust standard library*         Copyright (c) The Rust Project Contributors
+
+In both apps
+
+  Capacitor (@capacitor/core and the library for each system) — https://github.com/ionic-team/capacitor — MIT
+    Copyright (c) 2017-present Drifty Co. The projects of both apps started from its templates.
+  Apache Cordova — https://cordova.apache.org — Apache-2.0, part of Capacitor
+    Copyright 2012, 2015-2020 The Apache Software Foundation. This product includes software developed at
+    The Apache Software Foundation (http://www.apache.org/).
+
+In the Android app only
+
+  Under Apache-2.0:
+  AndroidX libraries — https://developer.android.com/jetpack/androidx — Copyright The Android Open Source Project
+  Kotlin standard library, kotlinx.coroutines and JetBrains annotations — https://kotlinlang.org — Copyright JetBrains s.r.o.
+    and Kotlin Programming Language contributors
+  Guava ListenableFuture — https://github.com/google/guava — Copyright The Guava Authors
+  JSpecify annotations — https://jspecify.dev — Copyright The JSpecify Authors
+  Two files in Capacitor's Android library:
+    WebViewLocalServer.java, Copyright 2015 Google Inc. All rights reserved.
+    UriMatcher.java, Copyright (C) 2006 The Android Open Source Project
+
+  Under MIT, in Capacitor's Android library:
+  FileUtils.java, with portions of react-native-image-crop-picker — Copyright (c) 2017 Ivan Pusic
+
+  Under the BSD licence (3-clause), in Capacitor's Android library:
+  AndroidProtocolHandler.java — Copyright 2012 The Chromium Authors. All rights reserved.
+
+  In the repository only, to build the app:
+  Gradle wrapper (android/gradlew, gradlew.bat, gradle/wrapper/gradle-wrapper.jar) — https://gradle.org — Apache-2.0
+
+End of the part on the Android app
