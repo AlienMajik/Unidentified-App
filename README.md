@@ -25,7 +25,7 @@ All analysis happens on your device. There is no account, no advertising, no ana
 
 ## What's new
 
-**December 2026** (Android 1.0.3, and the next TestFlight version for iPhone)
+**December 2026** (Android 1.0.4, and the next TestFlight version for iPhone)
 
 New:
 - **iPhone live by USB.** Connect the iPhone to a Linux or Mac computer and watch every cell being scored as it is used.
@@ -44,10 +44,12 @@ New:
 
 Fixed:
 - The download of tower lists from OpenCelliD failed with "Load failed" although the network was fine. The apps now fetch the
-  list themselves, and lists with millions of towers load in seconds.
+  list themselves, and lists with millions of towers load in seconds. The download has worked on an Android tablet; on an
+  iPhone it has not been tried yet.
 - Android tablets that use a SIM only for data were refused.
-- Fewer false alarms: a 4G cell shown as 5G during a change of cell, "not measured" taken for "no neighbours", and one
-  rejection counted several times.
+- Fewer false alarms: a 4G cell shown as 5G during a change of cell, "not measured" taken for "no neighbours", one
+  rejection counted several times, real cells of a country that is not in your tower list, and the second cell of a familiar
+  place reported as unusual after a long recording on the first.
 - Analysis is much faster: 50,000 readings take less than half a second.
 - Android keeps recording with the screen off, reads every SIM and says so when notifications are switched off.
 - Two open tabs no longer overwrite each other's history.

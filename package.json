@@ -1,6 +1,6 @@
 {
   "name": "unidentified",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Unidentified Base Station Detector",
   "main": "index.js",
   "scripts": {

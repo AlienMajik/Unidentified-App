@@ -3592,16 +3592,17 @@ const LocModel={bins:new Map(),cells:new Map(),windows:[],ready:false,
   /* ev in time order; at (optional): the cell of every event, as analyze() has worked it out already */
   build(ev,at){this.bins=new Map();this.cells=new Map();this.windows=[];const E=[],K=[];for(let i=0;i<ev.length;i++){const e=ev[i];if(e.type!=='device'&&e.lat!=null&&e.src!=='sdr'&&!noCell(e)){E.push(e);K.push(at&&at[i]?at[i].key:keyOf(e));}}
     if(!E.length){this.ready=false;return;}
-    this.ready=countDays(E)>=2;
+    this.ready=countDays(E)>=2&&E[E.length-1].t-E[0].t>=86400000;      // an evening and the minutes after midnight are not two days
     const B=[],C=[];      // bin and per-bin cell statistics of every located event
     for(let i=0;i<E.length;i++){const e=E[i],k=this.binKey(e.lat,e.lon);let b=this.bins.get(k);if(!b){b={n:0,windows:new Set(),cells:new Map()};this.bins.set(k,b);}
-      b.n++;b.windows.add(Math.floor(e.t/600000));let c=b.cells.get(K[i]);if(!c){c={n:0,rn:0,mean:0,m2:0};b.cells.set(K[i],c);}c.n++;if(okDbm(e.rssi)){c.rn++;const d=e.rssi-c.mean;c.mean+=d/c.rn;c.m2+=d*(e.rssi-c.mean);}B.push(b);C.push(c);}
+      b.n++;b.windows.add(Math.floor(e.t/600000));let c=b.cells.get(K[i]);if(!c){c={n:0,w:0,lw:NaN,rn:0,mean:0,m2:0};b.cells.set(K[i],c);}c.n++;{const w=Math.floor(e.t/600000);if(w!==c.lw){c.lw=w;c.w++;}}if(okDbm(e.rssi)){c.rn++;const d=e.rssi-c.mean;c.mean+=d/c.rn;c.m2+=d*(e.rssi-c.mean);}B.push(b);C.push(c);}
     // second pass: how unexpected is each reading, summed up per 10-minute window and per cell
     const p=ruleById('location_model').p;let win=null;
     for(let i=0;i<E.length;i++){const e=E[i],b=B[i],c=C[i],w=Math.floor(e.t/600000);if(!win||win.w!==w)this.windows.push(win={w,unexpected:0,outlier:0,n:0});
       if(b.windows.size<p.minWindows)continue;let t=this.cells.get(K[i]);if(!t)this.cells.set(K[i],t={n:0,anom:0,z:0,zc:0});win.n++;t.n++;
       // share computed on all data, this window included; acceptable for a model view
-      if(c.n/b.n<p.minShare){win.unexpected++;t.anom++;}
+      // rare = little of the readings and little of the time: a long recording on one cell must not make the neighbour's cell a stranger
+      if(c.n/b.n<p.minShare&&c.w/b.windows.size<p.minShare){win.unexpected++;t.anom++;}
       else if(okDbm(e.rssi)&&c.rn>3){const sd=Math.sqrt(c.m2/(c.rn-1))||3,z=Math.abs(e.rssi-c.mean)/Math.max(2,sd);t.z+=z;t.zc++;if(z>p.z){win.outlier++;t.anom+=0.5;}}}
     this.windows=this.windows.map(x=>({t0:x.w*600000,score:x.n?clamp(x.unexpected/x.n*0.7+x.outlier/x.n*0.5,0,1):0,n:x.n}));
     if(this.windows.length>400){const k=Math.ceil(this.windows.length/400),out=[];      // several windows share a bar: show the worst of them, never drop it

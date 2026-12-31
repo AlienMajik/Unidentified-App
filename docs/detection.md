@@ -112,8 +112,10 @@ other cells. Source: SnoopSnitch (A2, A5). 4G, 5G and 2G/3G number their areas s
 operator evidently shares numbers. *False positives:* area borders.
 
 **Location model anomaly** (`location_model`, 15). The app learns per square of about 500 m which cells serve there and how
-strong. Fires for a cell that is rare there, or at half strength for an unusual signal. Needs: a cell identity, two days with
-positions and a place visited in six 10-minute windows. Source: anomaly detection on signal strength, for example
+strong. Fires for a cell that is rare there (under 5 % of the readings and under 5 % of the 10-minute windows), or at half
+strength for an unusual signal. Needs: a cell identity, positions on two days with at least 24 hours between the first and the
+last, and a place visited in six 10-minute windows. A cell that appears in a single window is therefore rare only after about
+three and a half hours of recording there. Source: anomaly detection on signal strength, for example
 [arXiv 2207.10999](https://arxiv.org/abs/2207.10999); this model is much simpler. *False positives:* network changes,
 rarely visited spots.
 

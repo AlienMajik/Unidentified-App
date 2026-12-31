@@ -62,7 +62,7 @@ You need the phone with a SIM that has service, and the app: the signed APK from
 the phone or installed with `adb install -r <file>.apk`. If a version signed with another key is on the phone, Android refuses:
 uninstall that one first, which deletes its history.
 
-Steps A1 to A5, A7 and A8 have worked on one Android tablet. A modem that names no neighbour cells gives its cell a few points for that.
+Steps A1 to A5, A7, A8 and A19 have worked on one Android tablet. A modem that names no neighbour cells gives its cell a few points for that.
 
 | # | Do this | You should see | If not, send |
 |---|---|---|---|
